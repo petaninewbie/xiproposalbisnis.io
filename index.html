@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Ajar TKJ - Kurikulum Merdeka (Lengkap + Topologi)</title>
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --secondary: #f8f9fa;
+            --accent: #198754;
+            --dark: #212529;
+            --light: #6c757d;
+            --border: #dee2e6;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #e2e8f0;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        header {
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 { color: var(--primary); margin-bottom: 5px; font-size: 2.2em; }
+        h2 { 
+            color: var(--accent); 
+            border-bottom: 2px dashed var(--border); 
+            padding-bottom: 10px; 
+            margin-top: 40px; 
+            background: #e8f5e9;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        h3 { color: #055160; margin-top: 25px; }
+        h4 { color: #8540f5; }
+        .badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .box-info {
+            background-color: #cff4fc;
+            border-left: 5px solid #0dcaf0;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .box-pancasila {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .card {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            background: #fff;
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 12px;
+            text-align: left;
+        }
+        th { background-color: var(--primary); color: white; }
+        .template-proposal {
+            border: 2px solid var(--dark);
+            padding: 40px;
+            background: #fff;
+            font-family: 'Times New Roman', Times, serif;
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        .example-proposal {
+            border: 2px solid #198754;
+            padding: 40px;
+            background: #f8fff9;
+            font-family: 'Times New Roman', Times, serif;
+            box-shadow: 5px 5px 0px rgba(25,135,84,0.2);
+            margin-bottom: 40px;
+        }
+        .template-proposal h3, .template-proposal h4, 
+        .example-proposal h3, .example-proposal h4 { 
+            color: #000; 
+            border: none; 
+            background: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+        .center { text-align: center; }
+        .instruction { color: #dc3545; font-style: italic; font-size: 0.95em; display: block; margin-bottom: 10px;}
+        .tips-guru { background: #fff3cd; padding: 15px; border-left: 5px solid #ffc107; font-style: italic; margin-top: 20px;}
+        
+        /* CSS khusus untuk Topologi SVG */
+        .topology-container {
+            background-color: #ffffff;
+            border: 2px dashed #6c757d;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span class="badge">Kurikulum Merdeka</span>
+        <h1>MODUL AJAR TEKNIK KOMPUTER DAN JARINGAN</h1>
+        <p><strong>Fase F (Kelas XI/XII SMK) | Elemen: Desain dan Rancangan Produk IT/Jaringan</strong></p>
+    </header>
+
+    <section id="informasi-umum">
+        <h2>A. Informasi Umum & Tujuan Pembelajaran</h2>
+        <div class="box-info">
+            <ul>
+                <li><strong>Alokasi Waktu:</strong> 4 Pertemuan (Total 4 JP atau disesuaikan dengan JP sekolah)</li>
+                <li><strong>Model Pembelajaran:</strong> Project Based Learning (PjBL)</li>
+                <li><strong>Metode:</strong> Diskusi Kelompok, Riset Web, Praktik Simulasi, dan Penyusunan Proposal</li>
+            </ul>
+        </div>
+        
+        <div class="box-pancasila">
+            <h3>Profil Pelajar Pancasila yang Diharapkan:</h3>
+            <ul>
+                <li><strong>Bernalar Kritis:</strong> Mampu menganalisis tren pasar digital dan menemukan masalah IT di masyarakat untuk dijadikan peluang usaha.</li>
+                <li><strong>Kreatif:</strong> Mampu merancang topologi jaringan yang efisien dan menyusun ide bisnis yang inovatif.</li>
+                <li><strong>Bergotong Royong:</strong> Mampu bekerja sama dan membagi peran dalam tim saat menyusun proposal proyek akhir.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="kegiatan-pembelajaran">
+        <h2>B. Rincian Kegiatan Pembelajaran (Skenario)</h2>
+        
+        <div class="card">
+            <h3>📅 Pertemuan 1: Analisis Tren & Peluang Usaha TKJ</h3>
+            <p><strong>Tujuan:</strong> Siswa mampu mengidentifikasi tren teknologi terkini dan mengubahnya menjadi peluang bisnis.</p>
+            <ul>
+                <li><strong>Aktivitas Guru:</strong> Membuka wawasan siswa tentang tren IT saat ini (IoT, Cloud, Infrastruktur Jaringan, IT Support).</li>
+                <li><strong>Aktivitas Siswa:</strong> Siswa dibagi menjadi kelompok, lalu melakukan riset masalah nyata di masyarakat (misal via pengamatan atau Google Trends).</li>
+                <li><strong>Output Hari 1:</strong> Setiap kelompok merumuskan 1 ide jasa/produk TKJ sebagai solusi dari masalah yang ditemukan.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>📅 Pertemuan 2: Membuat Perancangan Produk/Jasa (Topologi/Arsitektur)</h3>
+            <p><strong>Tujuan:</strong> Siswa mampu memvisualisasikan ide bisnis/layanan mereka ke dalam bentuk desain teknis standar industri.</p>
+            <ul>
+                <li><strong>Aktivitas Guru:</strong> Mendemonstrasikan penggunaan tools perancangan jaringan.</li>
+                <li><strong>Aktivitas Siswa:</strong> Melanjutkan ide dari Pertemuan 1, siswa merancang <strong>Topologi Jaringan</strong> atau <strong>Skema Arsitektur Sistem</strong>.</li>
+                <li><strong>Tools:</strong> Cisco Packet Tracer (untuk simulasi) atau Microsoft Visio / Draw.io.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>📅 Pertemuan 3: Drafting Proposal Bisnis IT & RAB</h3>
+            <p><strong>Tujuan:</strong> Siswa mampu menyusun draf dokumen penawaran bisnis yang profesional dan menghitung anggaran.</p>
+            <ul>
+                <li><strong>Aktivitas Guru:</strong> Membagikan Template Proposal beserta Contoh Kasus Warkop, dan memberikan contoh cara menghitung Rencana Anggaran Biaya (RAB).</li>
+                <li><strong>Aktivitas Siswa:</strong> Menyusun proposal dari Bab I sampai Bab III. Memasukkan gambar topologi dari pertemuan sebelumnya, dan mulai meriset harga komponen di *marketplace* untuk menyusun RAB.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>📅 Pertemuan 4: Finalisasi & Pengumpulan Proyek</h3>
+            <p><strong>Tujuan:</strong> Siswa mengumpulkan dokumen final yang siap dipresentasikan kepada klien.</p>
+            <ul>
+                <li><strong>Aktivitas Siswa:</strong> Melakukan <em>finishing</em> dokumen, merapikan format, mengecek <em>typo</em>, dan mengekspor dokumen ke format PDF.</li>
+                <li><strong>Output Akhir:</strong> File PDF Proposal Bisnis IT diunggah ke Google Classroom.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="kajian-teori">
+        <h2>C. Buku Pintar Siswa (Kajian Teoritis)</h2>
+        <div class="card">
+            <p><em>Materi ini dibagikan kepada siswa sebagai bahan bacaan.</em></p>
+            
+            <h3>BAB 1: Membaca Tren & Menangkap Peluang Usaha TKJ</h3>
+            <p>Dunia IT bergerak sangat cepat. Membaca tren membantu kita membuat produk/jasa yang benar-benar <strong>dibutuhkan pasar saat ini</strong>. Berikut adalah tiga pilar peluang usaha TKJ masa kini:</p>
+            <ul>
+                <li><strong>Jasa Instalasi Jaringan:</strong> Pemasangan internet RT/RW Net, instalasi kabel Fiber Optic (FO) untuk perumahan, hingga instalasi infrastruktur LAN untuk kantor/sekolah baru.</li>
+                <li><strong>Internet of Things (IoT):</strong> Jasa pembuatan <em>Smart Home System</em> (kontrol lampu/CCTV via HP), sistem penyiraman tanaman otomatis, atau sistem absensi terintegrasi cloud.</li>
+                <li><strong>IT Support & Maintenance:</strong> Perawatan PC/Laptop, <em>maintenance</em> server, <em>backup</em> data, dan pemulihan sistem dari virus.</li>
+            </ul>
+
+            <h3>BAB 2: Mengapa Harus Membuat Topologi / Desain Teknis?</h3>
+            <p>Dalam IT, sebelum membeli kabel dan router, kita wajib membuat desain jaringannya. Fungsinya:</p>
+            <ol>
+                <li><strong>Mencegah Kesalahan Beli:</strong> Kita tahu persis berapa meter kabel yang dibutuhkan dan spesifikasi router apa yang pas.</li>
+                <li><strong>Memudahkan Troubleshooting:</strong> Membantu melacak jalur kabel mana yang bermasalah lewat gambar topologi.</li>
+                <li><strong>Terlihat Profesional:</strong> Klien lebih percaya pada gambar kerja yang rapi.</li>
+            </ol>
+
+            <h3>BAB 3: Proposal Bisnis dan RAB</h3>
+            <p>Proposal adalah alat komunikasi resmi kepada calon klien. Bagian paling krusial adalah <strong>Rencana Anggaran Biaya (RAB)</strong>. Dalam menyusun RAB, seorang teknisi wajib memasukkan <strong>Biaya Jasa Instalasi & Konfigurasi</strong> sebagai sumber keuntungan utama (profit).</p>
+        </div>
+    </section>
+
+    <section id="contoh-kasus">
+        <h2>D. REFERENSI: Contoh Proposal yang Sudah Terisi (Studi Kasus Warkop)</h2>
+        <p><em>Perhatikan bagaimana gambar topologi jaringan dimasukkan secara profesional ke dalam proposal dan cara penyusunan RAB.</em></p>
+        
+        <div class="example-proposal">
+            <h3 class="center">[LOGO PERUSAHAAN PT TECHNET PELAJAR]</h3>
+            <h3 class="center">PROPOSAL PENAWARAN JASA IT</h3>
+            <h4 class="center">" Instalasi Jaringan & Manajemen Bandwidth Hotspot (NetWarkop Pro) "</h4>
+            <p class="center" style="font-style: italic;">(Studi Kasus: Penawaran untuk Warkop Berkah Jaya)</p>
+            
+            <hr style="border: 1px solid #198754; margin: 30px 0;">
+
+            <h4>BAB I: PENDAHULUAN</h4>
+            <p><strong>1.1 Latar Belakang Masalah</strong><br>
+            Warkop Berkah Jaya saat ini telah memiliki koneksi internet 50 Mbps. Namun, pelanggan sering mengeluhkan Wi-Fi lambat saat main *game online*. Masalahnya adalah **tidak adanya manajemen bandwidth**. Jika ada yang *download*, kecepatan tersedot habis. Selain itu, jangkauan sinyal modem bawaan tidak sampai ke area *smoking room* di belakang.</p>
+            
+            <p><strong>1.2 Tujuan Penawaran</strong><br>
+            Tujuan proposal ini adalah menawarkan solusi perancangan ulang jaringan menggunakan router Mikrotik untuk membagi kecepatan internet secara adil, serta penambahan Access Point.</p>
+
+            <h4>BAB II: PROFIL PRODUK / JASA</h4>
+            <p><strong>2.1 Deskripsi Layanan (NetWarkop Pro)</strong><br>
+            Kami men-setting Mikrotik dengan sistem *Simple Queue* dan *Game Priority*. Jika pelanggan A *download*, sistem membatasi kecepatannya agar pelanggan B yang main *game* tidak *lag*.</p>
+
+            <h4>BAB III: DESAIN TEKNIS DAN IMPLEMENTASI</h4>
+            <p><strong>3.1 Topologi / Arsitektur Sistem</strong><br>
+            Berikut adalah desain topologi infrastruktur jaringan yang akan kami pasang di Warkop Berkah Jaya:</p>
+            
+            <div class="topology-container">
+                <svg viewBox="0 0 700 250" style="width: 100%; max-width: 650px; height: auto;">
+                    <line x1="80" y1="125" x2="160" y2="125" stroke="#212529" stroke-width="3" stroke-dasharray="5,5"/>
+                    <line x1="240" y1="125" x2="320" y2="125" stroke="#0d6efd" stroke-width="4"/>
+                    <line x1="400" y1="125" x2="480" y2="125" stroke="#0d6efd" stroke-width="4"/>
+                    <line x1="560" y1="125" x2="600" y2="75" stroke="#198754" stroke-width="3"/>
+                    <line x1="560" y1="125" x2="600" y2="175" stroke="#198754" stroke-width="3"/>
+
+                    <ellipse cx="40" cy="125" rx="35" ry="25" fill="#adb5bd"/>
+                    <text x="40" y="130" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold" font-family="Arial">ISP</text>
+
+                    <rect x="160" y="100" width="80" height="50" rx="8" fill="#6c757d"/>
+                    <text x="200" y="130" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold" font-family="Arial">Modem</text>
+
+                    <rect x="320" y="90" width="80" height="70" rx="8" fill="#0d6efd"/>
+                    <text x="360" y="125" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold" font-family="Arial">Mikrotik</text>
+                    <text x="360" y="145" text-anchor="middle" fill="#fff" font-size="10" font-family="Arial">RB750Gr3</text>
+
+                    <rect x="480" y="100" width="80" height="50" rx="8" fill="#fd7e14"/>
+                    <text x="520" y="130" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold" font-family="Arial">Switch</text>
+
+                    <rect x="600" y="50" width="95" height="45" rx="20" fill="#198754"/>
+                    <text x="647" y="77" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold" font-family="Arial">AP 1 (Indoor)</text>
+
+                    <rect x="600" y="150" width="95" height="45" rx="20" fill="#198754"/>
+                    <text x="647" y="177" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold" font-family="Arial">AP 2 (Outdoor)</text>
+                    
+                    <text x="120" y="115" fill="#6c757d" font-size="11" font-weight="bold" font-family="Arial">FO</text>
+                    <text x="280" y="115" fill="#0d6efd" font-size="11" font-weight="bold" font-family="Arial">LAN</text>
+                    <text x="440" y="115" fill="#0d6efd" font-size="11" font-weight="bold" font-family="Arial">LAN</text>
+                </svg>
+            </div>
+            
+            <p><strong>3.2 Kebutuhan Perangkat (Hardware & Software)</strong><br>
+            * Hardware: Mikrotik RB750Gr3, Switch Gigabit 5-Port, 2 Unit AP Ruijie Reyee, Kabel UTP Cat 6.<br>
+            * Software: Winbox, RouterOS.</p>
+
+            <h4>BAB IV: RENCANA ANGGARAN BIAYA (RAB)</h4>
+            <table>
+                <tr style="background-color: #198754; color: white;">
+                    <th>No</th>
+                    <th>Nama Barang / Jasa</th>
+                    <th>Jumlah</th>
+                    <th>Harga Satuan (Rp)</th>
+                    <th>Total Harga (Rp)</th>
+                </tr>
+                <tr><td>1</td><td>Router Mikrotik RB750Gr3</td><td>1 unit</td><td>850.000</td><td>850.000</td></tr>
+                <tr><td>2</td><td>Access Point Ruijie Reyee</td><td>2 unit</td><td>450.000</td><td>900.000</td></tr>
+                <tr><td>3</td><td>Switch Hub TP-Link 5 Port</td><td>1 unit</td><td>200.000</td><td>200.000</td></tr>
+                <tr><td>4</td><td>Kabel LAN Belden Cat 6</td><td>50 meter</td><td>6.000</td><td>300.000</td></tr>
+                <tr><td>5</td><td>Konektor RJ45 + Klem</td><td>1 pack</td><td>50.000</td><td>50.000</td></tr>
+                <tr style="background-color: #e8f5e9; font-weight: bold;">
+                    <td>6</td><td>Jasa Instalasi & Setting Mikrotik</td><td>1 paket</td><td>800.000</td><td>800.000</td>
+                </tr>
+                <tr><td colspan="4" style="text-align: right; font-weight: bold;">TOTAL INVESTASI</td><td style="font-weight: bold;">3.100.000</td></tr>
+            </table>
+
+            <h4>BAB V: PENUTUP</h4>
+            <p>Dengan investasi Rp 3.100.000, Warkop Berkah Jaya akan memiliki internet kelas premium yang bebas *lag*, meningkatkan kenyamanan pelanggan. Terima kasih atas perhatian Bapak/Ibu.</p>
+        </div>
+
+        <div class="tips-guru">
+            <strong>💡 TIPS GURU:</strong> Tekankan pada siswa untuk melihat baris <strong>Nomor 6</strong> di tabel RAB. Ingatkan mereka: <em>"Di sinilah letak keahlian skill kalian dihargai! Jangan pernah lupa memasukkan biaya Jasa Konfigurasi yang pantas dan masuk akal."</em>
+        </div>
+    </section>
+
+    <section id="template-proposal">
+        <h2>E. Lampiran: Template Proposal Penawaran (Untuk Siswa)</h2>
+        <p><em>Bagikan format kosong di bawah ini kepada siswa di Google Classroom atau WhatsApp.</em></p>
+        
+        <div class="template-proposal">
+            <h3 class="center">[LOGO SEKOLAH ATAU LOGO PERUSAHAAN FIKTIF]</h3>
+            <h3 class="center">PROPOSAL PENAWARAN JASA / PRODUK IT</h3>
+            <h4 class="center">" [Tuliskan Nama Jasa atau Produk yang Ditawarkan] "</h4>
+            <p class="center" style="font-style: italic;">(Contoh: Jasa Instalasi Jaringan Hotspot / Pembuatan Smart Home System)</p>
+            
+            <p><strong>Disusun Oleh:</strong><br>
+            Nama Perusahaan : [Nama Perusahaan Fiktif]<br>
+            Anggota Tim : <br>
+            1. [Nama Anggota 1] - [NIS]<br>
+            2. [Nama Anggota 2] - [NIS]</p>
+
+            <hr style="border: 1px solid #000; margin: 30px 0;">
+
+            <h4>BAB I: PENDAHULUAN</h4>
+            <p><strong>1.1 Latar Belakang Masalah</strong><br>
+            <span class="instruction">[Instruksi: Ceritakan masalah apa yang sering terjadi di masyarakat yang berhubungan dengan IT.]</span></p>
+            
+            <p><strong>1.2 Tujuan Penawaran</strong><br>
+            <span class="instruction">[Instruksi: Jelaskan tujuan dari proposal ini.]</span></p>
+
+            <p><strong>1.3 Manfaat Layanan</strong><br>
+            <span class="instruction">[Instruksi: Sebutkan keuntungan apa saja yang akan didapatkan klien]</span></p>
+
+            <h4>BAB II: PROFIL PRODUK / JASA</h4>
+            <p><strong>2.1 Deskripsi Layanan</strong><br>
+            <span class="instruction">[Instruksi: Jelaskan secara detail cara kerja jasa/produk kalian dan kelebihannya]</span></p>
+
+            <h4>BAB III: DESAIN TEKNIS DAN IMPLEMENTASI</h4>
+            <p><strong>3.1 Topologi / Arsitektur Sistem</strong><br>
+            <span class="instruction">[Instruksi: Hapus area merah di bawah ini dan ganti dengan gambar Topologi dari Cisco Packet Tracer / Visio yang sudah kalian buat!]</span></p>
+            <div style="border: 2px dashed #dc3545; height: 150px; background-color: #f8d7da; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                <strong style="color: #dc3545;">(INSERT GAMBAR TOPOLOGI DI SINI)</strong>
+            </div>
+            
+            <p><strong>3.2 Kebutuhan Perangkat (Hardware & Software)</strong><br>
+            <span class="instruction">[Instruksi: Sebutkan alat dan aplikasi apa saja yang dibutuhkan]</span></p>
+
+            <h4>BAB IV: RENCANA ANGGARAN BIAYA (RAB)</h4>
+            <span class="instruction">[Instruksi: Buat rincian biaya perangkat dan material. JANGAN LUPA masukkan biaya JASA kalian!]</span>
+            <table>
+                <tr>
+                    <th>No</th><th>Nama Barang / Jasa</th><th>Jumlah</th><th>Harga (Rp)</th>
+                </tr>
+                <tr><td>1</td><td>...</td><td>...</td><td>...</td></tr>
+                <tr><td>2</td><td>...</td><td>...</td><td>...</td></tr>
+                <tr style="background-color: #f8f9fa; font-weight: bold;">
+                    <td>3</td><td>Jasa Instalasi & Setting</td><td>1 paket</td><td>...</td>
+                </tr>
+                <tr><td colspan="3" style="text-align: right; font-weight: bold;">TOTAL BIAYA</td><td style="font-weight: bold;">...</td></tr>
+            </table>
+
+            <h4>BAB V: PENUTUP</h4>
+            <p>Demikian proposal penawaran jasa/produk IT ini kami buat. Atas perhatian dan waktunya, kami ucapkan terima kasih.</p>
+        </div>
+    </section>
+
+    <section id="asesmen">
+        <h2>F. Asesmen: Rubrik Penilaian Proyek Lengkap</h2>
+        <p>Gunakan rubrik ini untuk menilai hasil akhir proposal dan topologi jaringan siswa.</p>
+        <table>
+            <tr>
+                <th width="20%">Aspek Penilaian</th>
+                <th width="20%">Skor 4 (Sangat Baik)</th>
+                <th width="20%">Skor 3 (Baik)</th>
+                <th width="20%">Skor 2 (Cukup)</th>
+                <th width="20%">Skor 1 (Kurang)</th>
+            </tr>
+            <tr>
+                <td><strong>1. Orisinalitas & Relevansi Ide (Bobot 20%)</strong></td>
+                <td>Ide sangat relevan dengan tren. Target pasar jelas & memecahkan masalah nyata spesifik.</td>
+                <td>Ide relevan dan memecahkan masalah, namun tergolong umum/standar.</td>
+                <td>Ide kurang relevan dengan tren, atau target pasar tidak spesifik.</td>
+                <td>Ide tidak nyambung dengan keahlian TKJ atau menjiplak.</td>
+            </tr>
+            <tr>
+                <td><strong>2. Desain Teknis & Topologi (Bobot 30%)</strong></td>
+                <td>Gambar sangat jelas, rapi, logis menggunakan tools standar. Pemilihan perangkat sangat tepat.</td>
+                <td>Gambar logis & pakai tools, namun kurang detail pada pelabelan (nama perangkat/IP).</td>
+                <td>Digambar seadanya, kurang rapi, atau ada kesalahan konsep dasar jaringan.</td>
+                <td>Sama sekali tidak melampirkan gambar topologi.</td>
+            </tr>
+            <tr>
+                <td><strong>3. Rencana Anggaran Biaya (Bobot 30%)</strong></td>
+                <td>RAB komprehensif (hardware, material pendukung, JASA TEKNISI masuk). Harga realistis.</td>
+                <td>RAB detail dan akurat, namun lupa memasukkan komponen penting seperti Jasa Instalasi.</td>
+                <td>RAB asal-asalan, banyak perangkat utama terlewat, harga tidak realistis.</td>
+                <td>Tidak ada tabel RAB atau perhitungan total salah.</td>
+            </tr>
+            <tr>
+                <td><strong>4. Sistematika & Penulisan (Bobot 20%)</strong></td>
+                <td>Sesuai template 100%, tata letak rapi, bahasa baku, persuasif, tanpa <em>typo</em>.</td>
+                <td>Sesuai template, bahasa cukup baik, namun masih ada beberapa <em>typo</em>.</td>
+                <td>Format berantakan, font beda-beda, menggunakan bahasa non-formal.</td>
+                <td>Proposal tidak rapi, tidak mengikuti instruksi bab, sulit dibaca.</td>
+            </tr>
+        </table>
+        
+        <div class="box-info" style="background-color: #e2e3e5; border-color: #adb5bd;">
+            <h4>🧮 Cara Menghitung Nilai Akhir Skala 100:</h4>
+            <p><strong>Rumus:</strong> (Skor Aspek 1 x 5) + (Skor Aspek 2 x 7.5) + (Skor Aspek 3 x 7.5) + (Skor Aspek 4 x 5)</p>
+            <p><em>Contoh Simulasi Budi:</em><br>
+            Ide (4) x 5 = 20 | Topologi (3) x 7.5 = 22.5 | RAB (4) x 7.5 = 30 | Penulisan (3) x 5 = 15.<br>
+            <strong>Total Nilai Akhir = 87.5 (Dibulatkan 88 / Kategori: Kompeten)</strong></p>
+        </div>
+    </section>
+</div>
+
+</body>
+</html>
